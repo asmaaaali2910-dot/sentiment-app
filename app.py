@@ -165,9 +165,3 @@ with about:
 **Tech stack**: Python · Hugging Face Transformers · PyTorch · Streamlit · Pandas
 """
     )
-
-st.markdown(
-    f'<div class="foot">Built by Asmaa Adel Ali · <a href="{PORTFOLIO_URL}" target="_blank">Portfolio</a>'
-    f' · <a href="{GITHUB_URL}" target="_blank">Source code</a></div>',
-    unsafe_allow_html=True,
-)
