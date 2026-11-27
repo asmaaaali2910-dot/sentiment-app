@@ -13,7 +13,17 @@ import html
 
 import pandas as pd
 import streamlit as st
-from transformers import pipeline
+try:
+    from transformers import pipeline
+except Exception:  # show the real cause instead of Streamlit's redacted message
+    import traceback
+
+    import importlib
+    try:
+        importlib.import_module("transformers.pipelines")
+    except Exception:
+        st.code(traceback.format_exc())
+    raise
 
 MODEL_ID = "distilbert/distilbert-base-uncased-finetuned-sst-2-english"
 MODEL_URL = f"https://huggingface.co/{MODEL_ID}"
